@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lucky — Tech Store</title>
+
+  <!-- Flutterwave -->
+  <script src="https://checkout.flutterwave.com/v3.js"></script>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="container nav">
+    <a href="#home" class="logo">LUCKY<span>.</span></a>
+
+    <nav id="navMenu">
+      <a href="#home">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#about">About</a>
+      <a href="#shipping">Shipping</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <button class="cart-btn" onclick="scrollToCart()">
+      🛒 Cart <span id="cartCount">0</span>
+    </button>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+
+    <div class="hero-text">
+      <p class="eyebrow">WELCOME TO LUCKY</p>
+
+      <h1>Tech that fits<br><span>your lifestyle.</span></h1>
+
+      <p class="hero-description">
+        Discover useful tech accessories and everyday gadgets
+        designed to make life easier.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#shop" class="btn primary">Shop Now</a>
+        <a href="#about" class="btn secondary">Learn More</a>
+      </div>
+
+      <div class="trust">
+        <span>✓ Quality products</span>
+        <span>✓ Worldwide delivery</span>
+        <span>✓ Secure checkout</span>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="hero-circle">LUCKY</div>
+      <p>SMART TECH</p>
+      <h3>Simple. Useful. Reliable.</h3>
+    </div>
+
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits">
+  <div class="container benefits-grid">
+
+    <div>
+      <strong>🚚 Worldwide</strong>
+      <span>International delivery</span>
+    </div>
+
+    <div>
+      <strong>🔒 Secure</strong>
+      <span>Safe checkout</span>
+    </div>
+
+    <div>
+      <strong>⭐ Quality</strong>
+      <span>Selected products</span>
+    </div>
+
+    <div>
+      <strong>💬 Support</strong>
+      <span>Fast assistance</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- SHOP -->
+<section class="section" id="shop">
+  <div class="container">
+
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">OUR PRODUCTS</p>
+        <h2>Shop the latest tech.</h2>
+      </div>
+
+      <select id="currency" onchange="changeCurrency()">
+        <option value="NGN">₦ NGN</option>
+        <option value="USD">$ USD</option>
+        <option value="GBP">£ GBP</option>
+        <option value="EUR">€ EUR</option>
+      </select>
+    </div>
+
+    <div class="shop-tools">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search products..."
+        oninput="filterProducts()"
+      >
+
+      <div class="categories">
+        <button class="category active" onclick="setCategory('all', this)">All</button>
+        <button class="category" onclick="setCategory('electronics', this)">Electronics</button>
+        <button class="category" onclick="setCategory('audio', this)">Audio</button>
+        <button class="category" onclick="setCategory('accessories', this)">Accessories</button>
+      </div>
+    </div>
+
+    <div class="products" id="products">
+
+      <!-- PRODUCT 1 -->
+      <article class="product" data-category="accessories" data-name="phone stand">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1586953208448-b95a79798f07?auto=format&fit=crop&w=800&q=80" alt="Phone Stand">
+          <span class="badge">POPULAR</span>
+        </div>
+
+        <div class="product-info">
+          <div class="rating">★★★★★ <span>4.8</span></div>
+          <h3>Phone Stand</h3>
+          <p>Keep your phone stable and comfortable while watching or working.</p>
+          <div class="product-bottom">
+            <strong class="price" data-price="5000">₦5,000</strong>
+            <button onclick="addToCart('Phone Stand', 5000)">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- PRODUCT 2 -->
+      <article class="product" data-category="audio" data-name="wireless headphones">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80" alt="Wireless Headphones">
+          <span class="badge">BEST SELLER</span>
+        </div>
+
+        <div class="product-info">
+          <div class="rating">★★★★★ <span>4.9</span></div>
+          <h3>Wireless Headphones</h3>
+          <p>Enjoy your music with comfortable wireless headphones.</p>
+          <div class="product-bottom">
+            <strong class="price" data-price="15000">₦15,000</strong>
+            <button onclick="addToCart('Wireless Headphones', 15000)">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- PRODUCT 3 -->
+      <article class="product" data-category="electronics" data-name="smart watch">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80" alt="Smart Watch">
+          <span class="badge">NEW</span>
+        </div>
+
+        <div class="product-info">
+          <div class="rating">★★★★★ <span>4.7</span></div>
+          <h3>Smart Watch</h3>
+          <p>A stylish everyday smartwatch for staying connected.</p>
+          <div class="product-bottom">
+            <strong class="price" data-price="20000">₦20,000</strong>
+            <button onclick="addToCart('Smart Watch', 20000)">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- PRODUCT 4 -->
+      <article class="product" data-category="audio" data-name="bluetooth speaker">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=800&q=80" alt="Bluetooth Speaker">
+          <span class="badge">HOT</span>
+        </div>
+
+        <div class="product-info">
+          <div class="rating">★★★★★ <span>4.8</span></div>
+          <h3>Bluetooth Speaker</h3>
+          <p>Portable sound for your room, trips and everyday moments.</p>
+          <div class="product-bottom">
+            <strong class="price" data-price="18000">₦18,000</strong>
+            <button onclick="addToCart('Bluetooth Speaker', 18000)">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- PRODUCT 5 -->
+      <article class="product" data-category="electronics" data-name="power bank">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1609592424976-82e7c7d7b2f8?auto=format&fit=crop&w=800&q=80" alt="Power Bank">
+          <span class="badge">POPULAR</span>
+        </div>
+
+        <div class="product-info">
+          <div class="rating">★★★★★ <span>4.6</span></div>
+          <h3>Power Bank</h3>
+          <p>Keep your devices powered when you're away from a socket.</p>
+          <div class="product-bottom">
+            <strong class="price" data-price="12000">₦12,000</strong>
+            <button onclick="addToCart('Power Bank', 12000)">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- PRODUCT 6 -->
+      <article class="product" data-category="accessories" data-name="usb c cable">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1625842268584-8f3296236761?auto=format&fit=crop&w=800&q=80" alt="USB-C Cable">
+          <span class="badge">DEAL</span>
+        </div>
+
+        <div class="product-info">
+          <div class="rating">★★★★★ <span>4.7</span></div>
+          <h3>USB-C Cable</h3>
+          <p>A reliable cable for charging and connecting compatible devices.</p>
+          <div class="product-bottom">
+            <strong class="price" data-price="4000">₦4,000</strong>
+            <button onclick="addToCart('USB-C Cable', 4000)">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- CART -->
+<section class="section cart-section" id="cart">
+  <div class="container">
+
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">YOUR ORDER</p>
+        <h2>Your cart.</h2>
+      </div>
+    </div>
+
+    <div class="cart-layout">
+
+      <div class="cart-box">
+        <div id="cartItems">
+          <div class="empty-cart">
+            <div>🛒</div>
+            <h3>Your cart is empty</h3>
+            <p>Add a product from the shop to get started.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="checkout-box">
+
+        <h3>Order Summary</h3>
+
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <strong id="subtotal">₦0</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Delivery</span>
+          <strong id="delivery">₦0</strong>
+        </div>
+
+        <div class="summary-total">
+          <span>Total</span>
+          <strong id="total">₦0</strong>
+        </div>
+
+        <div class="checkout-form">
+
+          <input type="text" id="customerName" placeholder="Full name">
+
+          <input type="tel" id="customerPhone" placeholder="Phone number">
+
+          <select id="country">
+            <option value="">Select delivery country</option>
+            <option>Nigeria</option>
+            <option>United States</option>
+            <option>United Kingdom</option>
+            <option>Canada</option>
+            <option>Ghana</option>
+            <option>South Africa</option>
+            <option>Other</option>
+          </select>
+
+          <textarea id="address" placeholder="Delivery address"></textarea>
+
+          <button class="checkout-btn" onclick="payNow()">
+            Pay Securely
+          </button>
+
+          <button class="whatsapp-btn" onclick="orderWhatsApp()">
+            Order through WhatsApp
+          </button>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section light-section" id="about">
+  <div class="container info-grid">
+
+    <div>
+      <p class="eyebrow">ABOUT LUCKY</p>
+      <h2>Technology made simple.</h2>
+    </div>
+
+    <div>
+      <p>
+        Lucky is an online tech store focused on useful gadgets and
+        accessories for everyday life.
+      </p>
+
+      <p>
+        We aim to make shopping simple, convenient and reliable.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- SHIPPING -->
+<section class="section" id="shipping">
+  <div class="container info-grid">
+
+    <div>
+      <p class="eyebrow">DELIVERY</p>
+      <h2>Shipping worldwide.</h2>
+    </div>
+
+    <div>
+      <p>
+        We support international delivery. Delivery time and cost
+        depend on the destination and product.
+      </p>
+
+      <p>
+        Your final delivery details can be confirmed before your order
+        is fulfilled.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section light-section" id="faq">
+  <div class="container">
+
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">FAQ</p>
+        <h2>Frequently asked questions.</h2>
+      </div>
+    </div>
+
+    <div class="faq-list">
+
+      <details>
+        <summary>Do you deliver internationally?</summary>
+        <p>Yes. Lucky is designed to support customers in different countries.</p>
+      </details>
+
+      <details>
+        <summary>How can I pay?</summary>
+        <p>Online payment will use the configured payment provider. WhatsApp ordering is also available.</p>
+      </details>
+
+      <details>
+        <summary>How long does delivery take?</summary>
+        <p>Delivery time depends on the destination and shipping method.</p>
+      </details>
+
+      <details>
+        <summary>How can I contact Lucky?</summary>
+        <p>You can contact us through WhatsApp using the contact section below.</p>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact-section" id="contact">
+  <div class="container contact-box">
+
+    <div>
+      <p class="eyebrow">CONTACT</p>
+      <h2>Need help?</h2>
+      <p>Send us a message and we'll get back to you.</p>
+    </div>
+
+    <a
+      class="btn primary"
+      href="https://wa.me/2348122788469"
+      target="_blank"
+    >
+      Chat on WhatsApp
+    </a>
+
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container footer-grid">
+
+    <div>
+      <a href="#home" class="logo footer-logo">LUCKY<span>.</span></a>
+      <p>Simple tech. Better everyday.</p>
+    </div>
+
+    <div>
+      <h4>Quick Links</h4>
+      <a href="#shop">Shop</a>
+      <a href="#about">About</a>
+      <a href="#shipping">Shipping</a>
+      <a href="#faq">FAQ</a>
+    </div>
+
+    <div>
+      <h4>Contact</h4>
+      <a href="https://wa.me/2348122788469" target="_blank">WhatsApp</a>
+      <a href="#contact">Support</a>
+    </div>
+
+  </div>
+
+  <div class="copyright">
+    © 2026 Lucky. All rights reserved.
+  </div>
+</footer>
+
+</body>
+</html>
