@@ -803,3 +803,92 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== LUCKY PREMIUM DESIGN UPGRADE ===== */
+
+:root {
+  --gold: #d4af37;
+  --gold-light: #f5d778;
+  --dark: #080808;
+  --card: #151515;
+  --white: #ffffff;
+  --muted: #aaaaaa;
+}
+
+body {
+  background: var(--dark) !important;
+  color: var(--white) !important;
+  font-family: 'Inter', sans-serif;
+}
+
+header {
+  background: rgba(8, 8, 8, 0.96) !important;
+  border-bottom: 1px solid rgba(212,175,55,0.25);
+  backdrop-filter: blur(15px);
+}
+
+header a, nav a {
+  color: white !important;
+  transition: 0.3s ease;
+}
+
+nav a:hover {
+  color: var(--gold) !important;
+}
+
+h1, h2, h3 {
+  color: white;
+  letter-spacing: -0.5px;
+}
+
+button {
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+.product, .product-card, .card {
+  background: var(--card) !important;
+  border: 1px solid #292929 !important;
+  border-radius: 16px !important;
+  transition: 0.3s ease;
+}
+
+.product:hover, .product-card:hover, .card:hover {
+  border-color: var(--gold) !important;
+  transform: translateY(-5px);
+}
+
+button, .btn {
+  border-radius: 10px;
+}
+
+button.primary, .btn-primary {
+  background: var(--gold) !important;
+  color: #080808 !important;
+  font-weight: 700;
+}
+
+.price {
+  color: var(--gold-light) !important;
+  font-weight: 800;
+}
+
+footer {
+  background: #050505 !important;
+  border-top: 1px solid rgba(212,175,55,0.25);
+  color: var(--muted);
+}
+
+img {
+  border-radius: 12px;
+}
+
+::selection {
+  background: var(--gold);
+  color: #000;
+}
+
