@@ -891,4 +891,4 @@ img {
   background: var(--gold);
   color: #000;
 }
-
+background: var(--dark) !important;
